@@ -146,7 +146,7 @@
         </div>
       </div>
 
-      <!-- Metrics Strip + Post-Submission Milestones Toggle -->
+      <!-- Metrics Strip + Submission & Post-Submission Info Toggle -->
       <div class="mt-4 grid grid-cols-1 gap-3 border-t border-borderSubtle/70 pt-4 xl:grid-cols-12 xl:items-center">
         <!-- Radial Progress & Counters -->
         <div class="flex flex-wrap items-center gap-4 xl:col-span-8">
@@ -160,7 +160,7 @@
             </div>
             <div>
               <div class="text-xs font-semibold text-gray-200">Core Package</div>
-              <div id="coreProgressSubtext" class="font-mono text-[11px] text-gray-400">1 of 10 done</div>
+              <div id="coreProgressSubtext" class="font-mono text-[11px] text-gray-400">0 of 10 done</div>
             </div>
           </div>
 
@@ -184,14 +184,14 @@
           </div>
         </div>
 
-        <!-- Post-Submission Milestones Collapsible Trigger -->
+        <!-- Submission & Post-Submission Info Collapsible Trigger -->
         <div class="flex items-center justify-end xl:col-span-4">
           <button onclick="toggleMilestones()" class="flex w-full items-center justify-between gap-2 rounded-xl border border-borderSubtle bg-surface px-4 py-2.5 text-left text-xs font-semibold text-gray-300 transition hover:border-gray-600 hover:bg-surfaceHover xl:w-auto">
             <span class="flex items-center gap-2">
               <svg class="h-4 w-4 text-amberGold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              Post-Submission Milestones (Jan 16 - 22)
+              Submission &amp; Post-Submission Info
             </span>
             <svg id="milestoneChevron" class="h-4 w-4 text-gray-400 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -200,13 +200,36 @@
         </div>
       </div>
 
-      <!-- Collapsible Post-Submission Milestones Strip -->
-      <div id="milestonesStrip" class="mt-3 hidden rounded-xl border border-borderSubtle bg-surface/80 p-3.5">
+      <!-- Collapsible Submission Rules + Post-Submission Milestones Strip -->
+      <div id="milestonesStrip" class="mt-3 hidden flex-col gap-3 rounded-xl border border-borderSubtle bg-surface/80 p-3.5">
+        <!-- Submission Rules & Recipients Bar -->
+        <div class="flex flex-col gap-2.5 rounded-lg border border-aiesecBlue/30 bg-aiesecBlue/[0.06] px-3.5 py-2.5 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="rounded bg-aiesecBlue/20 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-aiesecBlue">SUBMISSION RULES</span>
+              <span class="text-xs font-semibold text-white">All 10 parts as separate PDFs by Jan 10, 11:00 PM Cairo time</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-gray-300">
+              <span class="text-gray-500">Send to:</span>
+              <span class="rounded bg-obsidian/80 px-1.5 py-0.5 text-aiesecBlue">youssef.sharaf@aiesec.net</span>
+              <span class="rounded bg-obsidian/80 px-1.5 py-0.5 text-aiesecBlue">abdelrahman02.yasser@aiesec.net</span>
+              <span class="rounded bg-obsidian/80 px-1.5 py-0.5 text-aiesecBlue">kenzyheggy@aiesec.net</span>
+            </div>
+          </div>
+          <button onclick="copySubmissionEmails()" class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-aiesecBlue/40 bg-aiesecBlue/15 px-3 py-1.5 font-mono text-xs font-semibold text-aiesecBlue transition hover:bg-aiesecBlue hover:text-white active:scale-95">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Copy Emails
+          </button>
+        </div>
+
+        <!-- 3 Post-Submission Milestone Cards -->
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div class="flex items-center gap-3 rounded-lg border border-borderSubtle/80 bg-obsidian/60 px-3 py-2">
             <span class="rounded-md bg-aiesecBlue/15 px-2 py-1 font-mono text-xs font-bold text-aiesecBlue">JAN 16</span>
             <div>
-              <div class="text-xs font-semibold text-white">Announcement & Silence Phase</div>
+              <div class="text-xs font-semibold text-white">Announcement &amp; Silence Phase</div>
               <div class="text-[11px] text-gray-400">Applicants announced publicly</div>
             </div>
           </div>
@@ -220,7 +243,7 @@
           <div class="flex items-center gap-3 rounded-lg border border-crimson/30 bg-crimson/5 px-3 py-2">
             <span class="rounded-md bg-crimson/20 px-2 py-1 font-mono text-xs font-bold text-crimson">JAN 22</span>
             <div>
-              <div class="text-xs font-semibold text-white">Election Day & Announcement</div>
+              <div class="text-xs font-semibold text-white">Election Day &amp; Announcement</div>
               <div class="text-[11px] text-gray-400">Stage presentation to 18 LCs + MC</div>
             </div>
           </div>
@@ -238,7 +261,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-display text-base font-bold text-white">Package Checklist</h2>
-            <p class="text-xs text-gray-400">Click status pills to cycle: Missing -> In Progress -> Done</p>
+            <p class="text-xs text-gray-400">Click status pills to cycle: Missing -&gt; In Progress -&gt; Done</p>
           </div>
           <button onclick="openAddDeliverableModal()" class="inline-flex items-center gap-1.5 rounded-xl bg-aiesecBlue px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-aiesecBlue/90 active:scale-[0.98]">
             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -310,7 +333,7 @@
     <div class="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-3 px-4 py-4 sm:flex-row sm:px-6 lg:px-8">
       <div class="flex items-center gap-2 font-mono text-xs text-gray-400">
         <span class="h-2 w-2 rounded-full bg-emeraldDone"></span>
-        <span>Auto-saved to browser storage</span>
+        <span>Auto-saved to browser storage (v2)</span>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button onclick="exportBackup()" class="rounded-lg border border-borderSubtle bg-obsidian px-3 py-1.5 font-mono text-xs font-medium text-gray-300 transition hover:border-gray-500 hover:text-white">
@@ -346,7 +369,7 @@
             <label class="mb-1 block text-xs font-semibold text-gray-300">Category</label>
             <select id="newDelivCategory" class="w-full rounded-xl border border-borderSubtle bg-obsidian px-3 py-2.5 text-sm text-white focus:border-aiesecBlue focus:outline-none">
               <option value="core">Core Package</option>
-              <option value="prep">Foundation & Prep</option>
+              <option value="prep">Foundation &amp; Prep</option>
             </select>
           </div>
           <div>
@@ -408,7 +431,7 @@
     <div class="w-full max-w-sm rounded-2xl border border-crimson/30 bg-surface p-6 shadow-2xl">
       <h3 class="font-display text-base font-bold text-white">Reset to Default?</h3>
       <p class="mt-2 text-xs leading-relaxed text-gray-400">
-        This will clear all your custom tasks, scheduled dates, notes, and progress, restoring the initial MCP 27'28 checklist.
+        This will clear all your custom tasks, scheduled dates, notes, and progress, restoring the official MCP 27'28 checklist.
       </p>
       <div class="mt-5 flex justify-end gap-2">
         <button onclick="closeModal('resetModal')" class="rounded-xl border border-borderSubtle px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-surfaceHover">Cancel</button>
@@ -427,9 +450,10 @@
 
   <script>
     // =========================================================================
-    // CONFIGURATION & INITIAL DATA
+    // CONFIGURATION & INITIAL DATA (Official mcp.aiesec.org.eg v2)
     // =========================================================================
-    const STORAGE_KEY = 'ziad_mcp_27_28_tracker_v1';
+    const STORAGE_KEY = 'ziad_mcp_27_28_tracker_v2';
+    const SUBMISSION_EMAILS = 'youssef.sharaf@aiesec.net, abdelrahman02.yasser@aiesec.net, kenzyheggy@aiesec.net';
 
     // Exact 15-day sprint window: Sun Dec 27, 2026 -> Sun Jan 10, 2027
     const SPRINT_DAYS = [
@@ -453,114 +477,152 @@
     function getDefaultState() {
       return {
         deliverables: [
+          // --- CORE PACKAGE DELIVERABLES (10 Official Jan 10 Parts) ---
           {
-            id: 'deliv-loi',
-            title: 'Letter of Intent',
+            id: 'deliv-01-bio',
+            title: '01. Biography',
+            specBadge: '1 A4 PDF max',
             category: 'core',
+            status: 'missing',
+            targetDate: '',
+            notes: 'Tell us more about yourself in one A4 PDF page max.',
+            expanded: false,
+            subtasks: []
+          },
+          {
+            id: 'deliv-02-personality',
+            title: '02. Personality Tests',
+            specBadge: '4 tests in 1 PDF',
+            category: 'core',
+            status: 'missing',
+            targetDate: '',
+            notes: 'All 4 test results must be combined into one PDF.',
+            expanded: true,
+            subtasks: [
+              { id: 'pt-1', text: 'Enneagram', done: false },
+              { id: 'pt-2', text: 'MBTI', done: false },
+              { id: 'pt-3', text: 'High5Test', done: false },
+              { id: 'pt-4', text: 'TKI Test', done: false }
+            ]
+          },
+          {
+            id: 'deliv-03-bpc',
+            title: '03. Blank Paper Challenge',
+            specBadge: '1-page PDF',
+            category: 'core',
+            status: 'missing',
+            targetDate: '',
+            notes: 'In a one-page PDF, propose and answer the biggest question you have for AIESEC in Egypt today.',
+            expanded: false,
+            subtasks: []
+          },
+          {
+            id: 'deliv-04-exec',
+            title: '04. Executive Summary',
+            specBadge: '1-page PDF',
+            category: 'core',
+            status: 'missing',
+            targetDate: '',
+            notes: 'A one-page PDF summary of your entire application. Keep layout clean and scannable.',
+            expanded: false,
+            subtasks: []
+          },
+          {
+            id: 'deliv-05-cv',
+            title: '05. CV',
+            specBadge: '1 A4 PDF max',
+            category: 'core',
+            status: 'missing',
+            targetDate: '',
+            notes: "One A4 PDF page max. Update with MC 26'27 MKT & ER + Global GDPR Compliance Lead.",
+            expanded: false,
+            subtasks: []
+          },
+          {
+            id: 'deliv-06-photo',
+            title: '06. Personal Photo',
+            specBadge: 'Candidate photo',
+            category: 'core',
+            status: 'missing',
+            targetDate: '',
+            notes: 'Used in the candidates announcement if you pass the application phase.',
+            expanded: false,
+            subtasks: []
+          },
+          {
+            id: 'deliv-07-video',
+            title: '07. Introduction Video',
+            specBadge: '4-7 min | Link in PDF',
+            category: 'core',
+            status: 'missing',
+            targetDate: '',
+            notes: '4 to 7 min creative video: personal intro, why MCP, and strategy exec summary. Upload to YouTube/Google Drive and put link in a PDF.',
+            expanded: false,
+            subtasks: [
+              { id: 'vid-1', text: 'Script & record (4-7 min: intro, why MCP, strategy summary)', done: false },
+              { id: 'vid-2', text: 'Upload to YouTube or Google Drive', done: false },
+              { id: 'vid-3', text: 'Put video link inside its own PDF', done: false }
+            ]
+          },
+          {
+            id: 'deliv-08-endorsements',
+            title: '08. Endorsement Letters',
+            specBadge: '5 letters | Sign+Email+WA',
+            category: 'core',
+            status: 'missing',
+            targetDate: '',
+            notes: 'Each letter must include signature, email, and WhatsApp number.',
+            expanded: true,
+            subtasks: [
+              { id: 'end-1', text: 'Someone you led (signature, email, WhatsApp)', done: false },
+              { id: 'end-2', text: 'Someone who led you (signature, email, WhatsApp)', done: false },
+              { id: 'end-3', text: 'A team mate (signature, email, WhatsApp)', done: false },
+              { id: 'end-4', text: 'External — cannot be trainee, alumni, or EP (signature, email, WhatsApp)', done: false },
+              { id: 'end-5', text: 'An international MCP (signature, email, WhatsApp)', done: false }
+            ]
+          },
+          {
+            id: 'deliv-09-questionnaire',
+            title: '09. Application Questionnaire',
+            specBadge: '1 PDF | Font 11+ | Max 12p',
+            category: 'core',
+            status: 'missing',
+            targetDate: '',
+            notes: '4 blocks, 23 questions in one PDF. Min font size 11, max 12 pages (cover excluded). No external hyperlinks for answers.',
+            expanded: true,
+            subtasks: [
+              { id: 'q-1', text: 'Block 1: Personal Block (5 Qs — Who am I/5 keywords, Why MCP & July 31 2028, AIESEC Way, Leadership style, Inclusivity/DEI)', done: false },
+              { id: 'q-2', text: 'Block 2: Global & External Block (6 Qs — Impact for Egypt, Youth orgs, Positioning, #1 org, Partnerships, A2030)', done: false },
+              { id: 'q-3', text: "Block 3: Internal Block (6 Qs — Risk plan, MC profile, MC 27'28 structure, DEI strategy, Alumni, MKT/Brand & 18 LCs analysis)", done: false },
+              { id: 'q-4', text: 'Block 4: AIESEC in Egypt Leader (6 Qs — Critical quality, Difficult decision, Resilience, Sacrifice, Unlimited resources, LCP commission)', done: false },
+              { id: 'q-5', text: 'Formatting audit (Font >= 11, <= 12 pages excl. cover, no hyperlinks)', done: false }
+            ]
+          },
+          {
+            id: 'deliv-10-direction',
+            title: '10. Direction',
+            specBadge: 'A2030 + Legal/Fin + Struct',
+            category: 'core',
+            status: 'missing',
+            targetDate: '',
+            notes: "Reflects vision for 27'28 covering 3 elements of A2030 (direction, goals, strategy, portfolio, culture).",
+            expanded: false,
+            subtasks: [
+              { id: 'dir-1', text: 'A2030 Vision (direction, goals, strategy, portfolio, culture)', done: false },
+              { id: 'dir-2', text: 'Plan to fulfill legal & financial obligations with available resources', done: false },
+              { id: 'dir-3', text: "Proposed national structure for 27'28 term", done: false }
+            ]
+          },
+
+          // --- FOUNDATION & PREP TRACK ---
+          {
+            id: 'prep-loi',
+            title: 'Letter of Intent',
+            category: 'prep',
             status: 'done',
             targetDate: '',
             completedNote: 'Completed Dec 24',
-            notes: 'Sent to Youssef Sharaf and Election Managers (Yasser Abdelrahman, Kenzy Heggy) on Dec 24.',
-            expanded: false,
-            subtasks: []
-          },
-          {
-            id: 'deliv-bio',
-            title: 'Biography',
-            category: 'core',
-            status: 'missing',
-            targetDate: '',
-            notes: '',
-            expanded: false,
-            subtasks: []
-          },
-          {
-            id: 'deliv-enneagram',
-            title: 'Enneagram',
-            category: 'core',
-            status: 'missing',
-            targetDate: '',
-            notes: 'Take assessment and export clean PDF summary.',
-            expanded: false,
-            subtasks: []
-          },
-          {
-            id: 'deliv-bpc',
-            title: 'Blank Paper Challenge',
-            category: 'core',
-            status: 'missing',
-            targetDate: '',
-            notes: '',
-            expanded: false,
-            subtasks: []
-          },
-          {
-            id: 'deliv-exec',
-            title: 'Executive Summary',
-            category: 'core',
-            status: 'missing',
-            targetDate: '',
-            notes: 'Keep layout brutally clean and scannable.',
-            expanded: false,
-            subtasks: []
-          },
-          {
-            id: 'deliv-cv',
-            title: 'CV',
-            category: 'core',
-            status: 'missing',
-            targetDate: '',
-            notes: 'Update with MC 26\'27 MKT & ER + Global GDPR Compliance Lead.',
-            expanded: false,
-            subtasks: []
-          },
-          {
-            id: 'deliv-video',
-            title: 'Intro Video',
-            category: 'core',
-            status: 'missing',
-            targetDate: '',
-            notes: 'Script, shoot, edit, and upload.',
-            expanded: false,
-            subtasks: []
-          },
-          {
-            id: 'deliv-endorsements',
-            title: 'Endorsement Letters',
-            category: 'core',
-            status: 'missing',
-            targetDate: '',
-            notes: 'Reach out early so endorsers have time to write and sign.',
-            expanded: false,
-            subtasks: [
-              { id: 'end-1', text: 'Endorser 1 (MC / Peer)', done: false },
-              { id: 'end-2', text: 'Endorser 2 (LC / Coached Entity)', done: false },
-              { id: 'end-3', text: 'Endorser 3 (External / Alumni)', done: false }
-            ]
-          },
-          {
-            id: 'deliv-questionnaire',
-            title: 'Application Questionnaire',
-            category: 'core',
-            status: 'missing',
-            targetDate: '',
-            notes: 'Zero AI fluff, zero em-dashes. Ground every answer in MC 26\'27 reality.',
-            expanded: true,
-            subtasks: [
-              { id: 'q-b1-1', text: 'Block 1: Who am I & 5 Keywords', done: false },
-              { id: 'q-b1-2', text: 'Block 1: Why MCP & Success on July 31, 2028', done: false },
-              { id: 'q-b1-3', text: 'Block 1: Connection through AIESEC Way', done: false },
-              { id: 'q-b1-4', text: 'Block 1: Leadership Style & Team Leadership', done: false },
-              { id: 'q-rem', text: 'Remaining Questionnaire Blocks', done: false }
-            ]
-          },
-          {
-            id: 'deliv-direction',
-            title: 'Direction',
-            category: 'core',
-            status: 'missing',
-            targetDate: '',
-            notes: 'Core entity pains, strategic bets for 27\'28, and real exchange delivery.',
+            notes: 'Sent to Youssef Sharaf, Abdelrahman Yasser, and Kenzy Heggy on Dec 24.',
             expanded: false,
             subtasks: []
           },
@@ -585,16 +647,16 @@
             status: 'in-progress',
             targetDate: '2026-12-29',
             notes: 'Walk in with raw entity pains and working thesis to pressure-test.',
-            expanded: true,
+            expanded: false,
             subtasks: [
-              { id: 'al-sharaf', text: 'Youssef Sharaf (MCP 26\'27)', done: true },
-              { id: 'al-abdelaziz', text: 'Omar Abdelaziz (MCP 24\'25)', done: true },
+              { id: 'al-sharaf', text: "Youssef Sharaf (MCP 26'27)", done: true },
+              { id: 'al-abdelaziz', text: "Omar Abdelaziz (MCP 24'25)", done: true },
               { id: 'al-hamma', text: 'Hamma (Past MCP Tunisia / AI RD MEA)', done: true },
-              { id: 'al-saad', text: 'Saad (MCP 20\'21)', done: false },
-              { id: 'al-saif', text: 'Saif El Newehy (MCP 21\'22)', done: false },
-              { id: 'al-kanoma', text: 'Omar Kanoma (MCP 22\'23)', done: false },
-              { id: 'al-gello', text: 'Mohamed Al Gelany / Gello (MCP 23\'24)', done: false },
-              { id: 'al-otify', text: 'Omar Otify Follow-up (MCP 25\'26)', done: false }
+              { id: 'al-saad', text: "Saad (MCP 20'21)", done: false },
+              { id: 'al-saif', text: "Saif El Newehy (MCP 21'22)", done: false },
+              { id: 'al-kanoma', text: "Omar Kanoma (MCP 22'23)", done: false },
+              { id: 'al-gello', text: "Mohamed Al Gelany / Gello (MCP 23'24)", done: false },
+              { id: 'al-otify', text: "Omar Otify Follow-up (MCP 25'26)", done: false }
             ]
           }
         ],
@@ -650,6 +712,25 @@
     }
 
     // =========================================================================
+    // COPY SUBMISSION EMAILS (iFrame-safe)
+    // =========================================================================
+    function copySubmissionEmails() {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = SUBMISSION_EMAILS;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('Copied all 3 submission emails!', 'aiesecBlue');
+      } catch (err) {
+        showToast('Could not copy emails', 'crimson');
+      }
+    }
+
+    // =========================================================================
     // LIVE COUNTDOWN TIMER (Target: Jan 10, 2027 23:00:00 Cairo Time UTC+2)
     // =========================================================================
     const DEADLINE_MS = new Date('2027-01-10T23:00:00+02:00').getTime();
@@ -677,7 +758,6 @@
     // =========================================================================
     function setViewMode(mode) {
       viewMode = mode;
-      const grid = document.getElementById('workspaceGrid');
       const checkSec = document.getElementById('checklistSection');
       const calSec = document.getElementById('calendarSection');
       const calGrid = document.getElementById('calendarGrid');
@@ -724,7 +804,14 @@
     function toggleMilestones() {
       const strip = document.getElementById('milestonesStrip');
       const chevron = document.getElementById('milestoneChevron');
-      strip.classList.toggle('hidden');
+      const isHidden = strip.classList.contains('hidden');
+      if (isHidden) {
+        strip.classList.remove('hidden');
+        strip.classList.add('flex');
+      } else {
+        strip.classList.add('hidden');
+        strip.classList.remove('flex');
+      }
       chevron.classList.toggle('rotate-180');
     }
 
@@ -972,7 +1059,7 @@
       saveState();
       closeModal('resetModal');
       renderAll();
-      showToast('Reset to default package', 'amberGold');
+      showToast('Reset to official v2 checklist', 'amberGold');
     }
 
     function closeModal(id) {
@@ -1102,7 +1189,7 @@
       }
 
       const groups = [
-        { key: 'core', label: 'Core Package Deliverables' },
+        { key: 'core', label: 'Core Package Deliverables (10 Official Parts)' },
         { key: 'prep', label: 'Foundation & Prep Track' }
       ];
 
@@ -1135,8 +1222,11 @@
                     ${formatStatusLabel(item.status)}
                   </button>
                   <div class="min-w-0 flex-1">
-                    <div class="truncate text-sm font-semibold ${item.status === 'done' ? 'text-gray-400 line-through' : 'text-white'}">
-                      ${escapeHtml(item.title)}
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="truncate text-sm font-semibold ${item.status === 'done' ? 'text-gray-400 line-through' : 'text-white'}">
+                        ${escapeHtml(item.title)}
+                      </span>
+                      ${item.specBadge ? `<span class="shrink-0 rounded-md border border-borderSubtle bg-obsidian px-1.5 py-0.5 font-mono text-[10px] font-medium text-amberGold/90">${escapeHtml(item.specBadge)}</span>` : ''}
                     </div>
                     <div class="mt-0.5 flex flex-wrap items-center gap-2 font-mono text-[10px] text-gray-400">
                       ${item.completedNote ? `<span class="text-emeraldDone">${escapeHtml(item.completedNote)}</span>` : ''}
@@ -1168,7 +1258,7 @@
                       ${(item.subtasks || []).map(sub => `
                         <div class="group flex items-center justify-between gap-2 rounded-lg bg-obsidian/60 px-2.5 py-1.5">
                           <label class="flex flex-1 cursor-pointer items-center gap-2 text-xs ${sub.done ? 'text-gray-500 line-through' : 'text-gray-200'}">
-                            <input type="checkbox" ${sub.done ? 'checked' : ''} onchange="toggleSubtask('${item.id}', '${sub.id}')" class="h-3.5 w-3.5 rounded border-gray-600 bg-obsidian text-emeraldDone focus:ring-0" />
+                            <input type="checkbox" ${sub.done ? 'checked' : ''} onchange="toggleSubtask('${item.id}', '${sub.id}')" class="h-3.5 w-3.5 shrink-0 rounded border-gray-600 bg-obsidian text-emeraldDone focus:ring-0" />
                             <span>${escapeHtml(sub.text)}</span>
                           </label>
                           <button onclick="deleteSubtask('${item.id}', '${sub.id}')" class="opacity-0 text-gray-500 transition hover:text-crimson group-hover:opacity-100" title="Remove subtask">
